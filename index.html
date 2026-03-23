@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WelcomeAliens - Aprende con Aliens</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contenedor principal --> 
+    <div class="container">
+        <!-- PANTALLA 1: Bienvenida -->
+        <!-- Esta es la primera pantalla que ve el usuario al abrir la app -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <span class="alien-emoji">
+                <img src="imagenes/logoSpecieH.svg" alt="WelcomeAliens Logo">
+            </span>
+            <h1>WelcomeAliens</h1>
+            
+            <p class="subtitle">Aprende de forma divertida con nuestros amigos aliens. ¡Elige una materia y comienza tu aventura!</p>
+            <button class="btn-start" onclick="goToSubjects()">Comenzar</button>
+        </div>
+
+        <!-- PANTALLA 2: Selección de materias -->
+        <!-- Aquí el usuario selecciona qué materia quiere estudiar -->
+        <div class="subjects-screen" id="subjectsScreen">
+            <h2>Elige una Materia</h2>
+            <p class="subtitle">Selecciona el tema que deseas aprender</p>
+            
+            <!-- Grid de materias - Puedes agregar más materias aquí -->
+            <div class="subjects-grid">
+                
+                <!-- TARJETA: Historia -->
+                <div class="subject-card" onclick="selectSubject(this, 'historia')">
+                    <a href="historia.html">
+                        <span class="subject-icon">📚</span>
+                        <span class="subject-name">Historia</span>
+                    </a>
+                </div>
+
+                <!-- TARJETA: Matemáticas -->
+                <div class="subject-card" onclick="selectSubject(this, 'matematicas')">
+                    <a href="matematicas.html">
+                        <span class="subject-icon">🔢</span>
+                        <span class="subject-name">Matemáticas</span>
+                    </a>
+                </div>
+
+                <!-- TARJETA: Geografía -->
+                <div class="subject-card" onclick="selectSubject(this, 'geografia')">
+                    <a href="geografia.html">
+                        <span class="subject-icon">🌍</span>
+                        <span class="subject-name">Geografía</span>
+                    </a>
+                </div>
+
+                <!-- TARJETA: Ciencias -->
+                <div class="subject-card" onclick="selectSubject(this, 'ciencias')">
+                    <a href="ciencias.html">
+                        <span class="subject-icon">🔬</span>
+                        <span class="subject-name">Ciencias</span>
+                    </a>
+                </div>
+
+                <!-- TARJETA: Idiomas -->
+                <div class="subject-card" onclick="selectSubject(this, 'idiomas')">
+                    <a href="idiomas.html">
+                        <span class="subject-icon">🗣️</span>
+                        <span class="subject-name">Idiomas</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="button-container">
+                <button class="btn-back" onclick="goToWelcome()">Atrás</button>
+                <button class="btn-continue" id="btnContinue" disabled onclick="continueToLesson()">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variable global para almacenar la materia seleccionada
+        let selectedSubject = null;
+
+        /**
+         * Función: goToSubjects()
+         * Propósito: Navegar de la pantalla de bienvenida a la pantalla de selección de materias
+         * Transición: Oculta welcome-screen y muestra subjects-screen
+         */
+        function goToSubjects() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('subjectsScreen').classList.add('active');
+        }
+
+        /**
+         * Función: goToWelcome()
+         * Propósito: Volver a la pantalla de bienvenida
+         * Acción: Limpia la selección actual y regresa a la pantalla inicial
+         */
+        function goToWelcome() {
+            document.getElementById('subjectsScreen').classList.remove('active');
+            document.getElementById('welcomeScreen').style.display = 'block';
+            // Limpia la selección de materia
+            resetSubjectSelection();
+        }
+
+        /**
+         * Función: selectSubject(element, subject)
+         * Propósito: Manejar la selección de una materia
+         * Parámetros:
+         *   - element: El elemento HTML de la tarjeta clickeada
+         *   - subject: El nombre de la materia seleccionada
+         * Acción: Marca la tarjeta como seleccionada y habilita el botón continuar
+         */
+        function selectSubject(element, subject) {
+            // Remueve la clase 'selected' de todas las tarjetas
+            document.querySelectorAll('.subject-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Agrega la clase 'selected' a la tarjeta clickeada
+            element.classList.add('selected');
+            
+            // Almacena la materia seleccionada
+            selectedSubject = subject;
+            
+            // Habilita el botón continuar
+            document.getElementById('btnContinue').disabled = false;
+        }
+
+        /**
+         * Función: resetSubjectSelection()
+         * Propósito: Limpiar la selección de materias
+         * Acción: Remueve la clase 'selected' y deshabilita el botón continuar
+         */
+        function resetSubjectSelection() {
+            document.querySelectorAll('.subject-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            selectedSubject = null;
+            document.getElementById('btnContinue').disabled = true;
+        }
+
+        /**
+         * Función: continueToLesson()
+         * Propósito: Proceder con la materia seleccionada
+         * Nota: Redirige a la página correspondiente basada en la materia seleccionada
+         */
+        function continueToLesson() {
+            if (selectedSubject) {
+                console.log('Materia seleccionada:', selectedSubject);
+                
+                // Redirecciona a la página correspondiente
+                const rutasPaginas = {
+                    'historia': 'historia.html',
+                    'matematicas': 'matematicas.html',
+                    'geografia': 'geografia.html',
+                    'ciencias': 'ciencias.html',
+                    'idiomas': 'idiomas.html'
+                };
+                
+                // Obtiene la ruta correspondiente
+                const ruta = rutasPaginas[selectedSubject];
+                
+                if (ruta) {
+                    window.location.href = ruta;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
